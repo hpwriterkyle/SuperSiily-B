@@ -258,7 +258,7 @@ class CANQwenModel(nn.Module):
                         attack_type_probabilities=bridge.attack_type_logits.float().softmax(-1),
                         is_alert=win_p >= self.calibration_thresholds["window_threshold"], bridge_output=bridge)
 
-    def generate_response(self, batch=None, *, max_new_tokens=192, ablate_can_tokens="none",
+    def generate_response(self, batch=None, *, max_new_tokens=384, ablate_can_tokens="none",
                           bridge_output=None, **kwargs) -> list[str]:
         """Accept inference batches (left padding); decode only generated IDs."""
         data = self._batch(batch, kwargs)
@@ -275,7 +275,7 @@ class CANQwenModel(nn.Module):
             return self.tokenizer.batch_decode(ids, skip_special_tokens=True)
 
     def predict_and_explain(self, window, calibrator=None, task_type="T1_detect_localize_json", language="zh",
-                            force_explain=False, max_new_tokens=192) -> DualPathPrediction:
+                            force_explain=False, max_new_tokens=384) -> DualPathPrediction:
         from ..explainer.task_factory import JSON_TASKS, TEMPLATES
         if task_type not in TEMPLATES or language not in ("zh", "en"):
             raise ValueError("unsupported task_type or language")

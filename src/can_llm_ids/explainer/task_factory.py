@@ -137,7 +137,7 @@ def _role_report(facts, language, variant, *, dominant_only=False):
     """Readable explanations retain explicit uncertainty for zero-DBC roles."""
     zh = language == "zh"
     lines = []
-    keys = facts.dominant_can_ids[:1] if dominant_only else facts.active_can_ids
+    keys = facts.dominant_can_ids[:1] if dominant_only else facts.dominant_can_ids[:4]
     for key in keys:
         stats = facts.id_statistics[key]
         measured, baseline = stats["measured_period_ms"], stats["calibrated_period_ms"]
@@ -148,7 +148,7 @@ def _role_report(facts, language, variant, *, dominant_only=False):
             lead = (f"{key}: measured mean period {measured} ms; baseline {baseline} ms." if variant % 2 == 0 else
                     f"For {key}, compare the observed {measured} ms period with the {baseline} ms baseline.")
         descriptions = []
-        for role in stats["roles"]:
+        for role in stats["roles"][:4]:
             span = f"{role['byte_start']}:{role['byte_end']}"
             name = role["role"]
             detail = ""
@@ -251,9 +251,19 @@ class MultimodalTaskFactory:
                  ("Measured findings follow.", "The observed evidence supports the following record."))[variant if zh else variant - 6]
         communication = dict(num_frames=f.num_frames, duration_ms=f.duration_ms, frame_rate_hz=f.frame_rate_hz,
             bus_load_pct=f.bus_load_pct, bus_load_model="500kbps; excludes bit stuffing; zero duration is unknown",
-            active_can_ids=f.active_can_ids, dominant_can_ids=f.dominant_can_ids,
-            periods={k: {a: v for a, v in s.items() if a != "roles"} for k, s in f.id_statistics.items()})
+            active_can_id_count=len(f.active_can_ids), active_can_ids=f.active_can_ids[:8],
+            dominant_can_ids=f.dominant_can_ids,
+            periods={k: {a: v for a, v in f.id_statistics[k].items() if a != "roles"}
+                     for k in f.dominant_can_ids[:4]})
         evidence = [x for x in f.frame_facts if x["is_attack"]]
+        # Bound explanatory detail only; alert_output retains exact localization.
+        evidence_view = [dict(index=x["index"], can_id=x["can_id"], period_state=x["period_state"],
+            deviation_pct=x["deviation_pct"], phase_split=x["phase_split"], stealth_timing=x["stealth_timing"],
+            counter_breaks=x["counter_breaks"][:2], signal_jumps=x["signal_jumps"][:2],
+            constant_bit_flips=x["constant_bit_flips"], high_entropy_payload=x["high_entropy_payload"])
+            for x in evidence[:3]]
+        evidence_report = (dict(total_anomalous_frames=len(evidence), representative_frames=evidence_view)
+                           if len(evidence) > 3 else evidence_view)
         stealth = any(x["stealth_timing"] for x in evidence)
         conclusion = ("同周期隐蔽篡改/伪装，周期未见异常。" if zh else "In-period tampering/masquerade: timing is normal.") if stealth else (
             "异常定位以教师真值为准；未观察到的异常机制不作推断。" if zh else "Localization uses teacher truth; unobserved attack mechanisms remain unknown.") if evidence else (
@@ -263,12 +273,14 @@ class MultimodalTaskFactory:
             if task == "T8_fast_soc_alert":
                 summary = "异常" if zh and evidence else "正常" if zh else "Attack" if evidence else "Normal"
             else:
-                checks = dict(counter_break_frame_indices=[x["index"] for x in f.frame_facts if x["counter_breaks"]],
-                    checksum_invalid_frame_indices=[x["index"] for x in f.frame_facts if x["checksum_valid"] is False],
+                checks = dict(counter_break_frame_indices=[x["index"] for x in f.frame_facts if x["counter_breaks"]][:8],
+                    checksum_invalid_frame_indices=[x["index"] for x in f.frame_facts if x["checksum_valid"] is False][:8],
                     checksum_verified_count=sum(x["checksum_valid"] is True for x in f.frame_facts),
                     normal_period_count=sum(x["period_state"] == "normal" for x in f.frame_facts),
-                    uds_sessions=f.uds_sessions,
-                    signal_trends={k: [r for r in v["roles"] if r["role"] == "continuous_sensor"] for k, v in f.id_statistics.items()})
+                    uds_sessions=f.uds_sessions[:2],
+                    signal_trends={k: [r for r in f.id_statistics[k]["roles"]
+                                       if r["role"] == "continuous_sensor"][:2]
+                                   for k in f.dominant_can_ids[:3]})
                 if not evidence:
                     if not checks["counter_break_frame_indices"]:
                         conclusion += "已识别的存活计数器未发现断裂。" if zh else "No breaks were observed in identified alive counters."
@@ -276,7 +288,7 @@ class MultimodalTaskFactory:
                         conclusion += "可验证的校验字段均通过检查。" if zh else "All verifiable checksum fields passed."
                     if f.uds_sessions:
                         conclusion += "诊断请求与正响应服务及参数匹配，诊断出现本身不是攻击证据。" if zh else "Diagnostic services and selectors match positive responses; diagnostic traffic alone is not attack evidence."
-                summary = intro + conclusion + _dump(evidence if evidence else checks)
+                summary = intro + conclusion + _dump(evidence_report if evidence else checks)
             return f.alert_output(summary).model_dump_json()
         if task == "S1_A":
             return intro + "\n" + _dump(communication)
@@ -292,7 +304,9 @@ class MultimodalTaskFactory:
                 rows.append(f"#{i:02d} " + _dump(report))
             return intro + "\n" + "\n".join(rows)
         if task == "T3_dbc_grounded_explain":
-            return intro + "\n" + _dump(f.dbc_signals) + "\n" + conclusion + "\n" + _dump(evidence)
+            signals = [{k: (v[:8] if k in ("out_of_range_indices", "sample_indices") else v)
+                        for k, v in s.items()} for s in f.dbc_signals[:8]]
+            return intro + "\n" + _dump(signals) + "\n" + conclusion + "\n" + _dump(evidence_report)
         return (intro + "\n## " + ("通信画像" if zh else "Traffic") + "\n" + _dump(communication)
             + "\n## " + ("推断字段角色" if zh else "Inferred roles") + "\n" + _role_report(f, language, variant)
-            + "\n## UDS\n" + _dump(f.uds_sessions) + "\n## " + ("取证" if zh else "Forensics") + "\n" + conclusion + "\n" + _dump(evidence))
+            + "\n## UDS\n" + _dump(f.uds_sessions[:2]) + "\n## " + ("取证" if zh else "Forensics") + "\n" + conclusion + "\n" + _dump(evidence_report))

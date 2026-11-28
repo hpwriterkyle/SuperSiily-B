@@ -77,6 +77,27 @@ def test_losses_weighting_padding_and_joint(dtype):
     plain_gradient = torch.autograd.grad(weighted_causal_lm_loss(logits, labels), logits)[0]
     torch.testing.assert_close(gradient[0, 0].float() / plain_gradient[0, 0].float(), torch.full((2,), 1.5), rtol=.02, atol=.02)
     assert weighted_causal_lm_loss(logits, torch.full_like(labels, -100)).item() == 0
+    empty_loss = weighted_causal_lm_loss(logits, torch.full_like(labels, -100))
+    assert not torch.autograd.grad(empty_loss, logits)[0].any()
+    # Cross multiple 256-token chunks with masked prompts/padding and nonuniform weights.
+    generator = torch.Generator().manual_seed(17)
+    chunk_logits = torch.randn(2, 390, 17, generator=generator, dtype=dtype, requires_grad=True)
+    chunk_labels = torch.randint(17, (2, 390), generator=generator)
+    chunk_labels[:, :19] = -100
+    chunk_labels[:, ::7] = -100
+    chunk_weights = torch.rand(2, 390, generator=generator)
+    chunk_weights[:, ::11] = 0
+    targets = chunk_labels[:, 1:]
+    valid = targets != -100
+    assert valid.sum() > 512
+    reference_terms = F.cross_entropy(chunk_logits[:, :-1].float()[valid], targets[valid], reduction="none")
+    active_weights = chunk_weights[:, 1:][valid]
+    reference = (reference_terms * active_weights).sum() / active_weights.sum().clamp_min(1.)
+    chunked = weighted_causal_lm_loss(chunk_logits, chunk_labels, chunk_weights)
+    torch.testing.assert_close(chunked, reference)
+    actual_gradient = torch.autograd.grad(chunked, chunk_logits, retain_graph=True)[0]
+    expected_gradient = torch.autograd.grad(reference, chunk_logits)[0]
+    torch.testing.assert_close(actual_gradient, expected_gradient)
     f = torch.tensor([[2., -1., 1000.]], dtype=dtype, requires_grad=True)
     y, mask = torch.tensor([[1., 0., 1.]]), torch.tensor([[True, True, False]])
     loss = masked_frame_focal_loss(f, y, mask)

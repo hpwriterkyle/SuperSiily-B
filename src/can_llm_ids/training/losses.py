@@ -24,10 +24,14 @@ def weighted_causal_lm_loss(logits, labels, loss_weights=None) -> Tensor:
     targets = labels[:, 1:]
     valid = targets != -100
     if not valid.any():
-        return logits.float().sum() * 0.0
+        # A differentiable zero without upcasting the full vocabulary tensor.
+        return logits[..., :0].float().sum()
     weights = torch.ones_like(targets, dtype=torch.float32) if loss_weights is None else loss_weights[:, 1:].float()
     active_weights = weights[valid]
-    losses = F.cross_entropy(logits[:, :-1].float()[valid], targets[valid], reduction="none")
+    # Exclude masked positions before allocating float32 cross-entropy chunks.
+    valid_logits, valid_targets = logits[:, :-1][valid], targets[valid]
+    losses = torch.cat([F.cross_entropy(valid_logits[i:i + 256].float(), valid_targets[i:i + 256],
+                                       reduction="none") for i in range(0, len(valid_targets), 256)])
     return (losses * active_weights).sum() / active_weights.sum().clamp_min(1.0)
 
 

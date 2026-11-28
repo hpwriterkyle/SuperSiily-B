@@ -87,6 +87,70 @@ def test_all_eleven_tasks_bilingual_and_grounded(corpus, task_type, language):
             assert f"0x{task.window.arbitration_ids[i]:03X}" in task.assistant_target
 
 
+@pytest.mark.parametrize("language", ["zh", "en"])
+@pytest.mark.parametrize("task_type", [*STAGE1_TASKS, *TASK_PROBABILITIES])
+def test_dense_unique_id_targets_are_bounded_and_truth_exact(tokenizer, task_type, language):
+    fuzzy = CANWindow.from_frames([CANFrame(i * .001, 0x100 + i, 8,
+        bytes((i * 17 + b * 31) % 256 for b in range(8)),
+        is_attack=True, attack_type=AttackType.FUZZY) for i in range(64)])
+    window, kind = fuzzy, "real"
+    # Preserve specialist eligibility: T5 is benign and T6 is masquerade, never Fuzzy.
+    if task_type.startswith(("T5", "T6")):
+        kind = "hard_benign" if task_type.startswith("T5") else "A5"
+        with pytest.raises(ValueError):
+            MultimodalTaskFactory().create(fuzzy, task_type=task_type, sample_kind=kind)
+        window = fuzzy.copy()
+        window.is_attack[:] = kind == "A5"
+        window.attack_types[:] = 5 if kind == "A5" else 0
+    task = MultimodalTaskFactory(seed=7).create(window, task_type=task_type,
+        stage=1 if task_type in STAGE1_TASKS else 2, language=language,
+        template_index=0 if language == "zh" else 6, sample_kind=kind)
+    # This is a target-text budget, not a cap on the separate static DBC prompt.
+    # Four UTF-8 bytes/token is only a BPE-equivalent estimate, not a tokenizer guarantee.
+    target_bytes = len(task.assistant_target.encode("utf-8"))
+    assert target_bytes < 3200, (task_type, language, target_bytes)
+    assert target_bytes / 4 < 900
+    sample = encode_task(task, tokenizer)
+    assert tokenizer.decode(sample["target_ids"].tolist()) == task.assistant_target + "<|im_end|>\n"
+    assert sample["frame_labels"].sum() == (0 if kind == "hard_benign" else 64)
+    if task_type in JSON_TASKS:
+        alert = check_truth(task)
+        assert len(alert.anomalous_frame_indices) == len(alert.target_can_ids) == (0 if kind == "hard_benign" else 64)
+        if kind != "hard_benign" and not task_type.startswith("T8"):
+            assert '"total_anomalous_frames":64' in alert.forensic_summary
+    if task_type == "S1_A":
+        communication = json.loads(task.assistant_target.splitlines()[1])
+        assert communication["active_can_id_count"] == 64
+        assert communication["active_can_ids"] == task.facts.active_can_ids[:8]
+        assert list(communication["periods"]) == task.facts.dominant_can_ids[:4]
+    # Dense labels may affect the answer, but never the instruction/DBC prompt.
+    if kind == "real":
+        normal = fuzzy.copy()
+        normal.is_attack[:] = False
+        normal.attack_types[:] = 0
+        other = MultimodalTaskFactory(seed=7).create(normal, task_type=task_type,
+            stage=1 if task_type in STAGE1_TASKS else 2,
+            language=language, template_index=0 if language == "zh" else 6)
+        assert task.user_prompt == other.user_prompt
+
+
+def test_dbc_target_bounds_signal_details_without_truncating_teacher_facts():
+    window = CANWindow.from_frames([CANFrame(i * .01, 0x123, 8, b"\xff" * 8,
+        is_attack=True, attack_type=AttackType.FUZZY) for i in range(64)])
+    window.dbc_messages = {0x123: DBCMessageSpec(0x123, "KnownECU", 8,
+        [SignalSpec("SyntheticSensor" if i == 0 else f"Aux{i}", i * 6, 6,
+                    unit="raw_count", maximum=1.) for i in range(10)])}
+    task = MultimodalTaskFactory().create(window, task_type="T3_dbc_grounded_explain",
+                                          language="en", template_index=6)
+    rendered = json.loads(task.assistant_target.splitlines()[1])
+    assert len(rendered) == 8 and len(task.facts.dbc_signals) == 10
+    assert "SyntheticSensor" in task.assistant_target and "raw_count" in task.assistant_target
+    for view, facts in zip(rendered, task.facts.dbc_signals):
+        for key in ("sample_indices", "out_of_range_indices"):
+            assert view[key] == list(range(8))
+            assert facts[key] == list(range(64))
+
+
 @pytest.mark.parametrize("stage", [2, 3])
 def test_stage_curricula_probabilities_and_epoch_reproducibility(corpus, tokenizer, stage):
     _, cal, window, twins = corpus

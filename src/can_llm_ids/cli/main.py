@@ -343,7 +343,7 @@ def _parser():
             p.add_argument("--format", choices=("hcrl", "csv", "generic", "asc", "socketcan"), default="csv")
             p.add_argument("--synthetic-demo", action="store_true")
             p.add_argument("--attack", choices=("A1", "A2", "A3", "A4", "A5"))
-            p.add_argument("--max-new-tokens", type=int, default=192)
+            p.add_argument("--max-new-tokens", type=int, default=384)
         else:
             p.add_argument("--max-shard-mb", type=float, default=40.)
     return parser
