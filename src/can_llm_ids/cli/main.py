@@ -343,7 +343,9 @@ def _parser():
             p.add_argument("--format", choices=("hcrl", "csv", "generic", "asc", "socketcan"), default="csv")
             p.add_argument("--synthetic-demo", action="store_true")
             p.add_argument("--attack", choices=("A1", "A2", "A3", "A4", "A5"))
-            p.add_argument("--max-new-tokens", type=int, default=384)
+            p.add_argument("--max-new-tokens", type=int, default=640)
+            p.add_argument("--calibrator", help="saved vehicle calibrator.json")
+            p.add_argument("--task-type", default="T1_detect_localize_json")
         else:
             p.add_argument("--max-shard-mb", type=float, default=40.)
     return parser
@@ -379,10 +381,13 @@ def main(argv=None) -> int:
                     cal, traffic = OnlineVehicleCalibrator.uncalibrated(), _read_frames(args.input, args.format)
                 else:
                     raise ValueError("infer requires --input or --synthetic-demo")
+                if args.calibrator:
+                    cal = OnlineVehicleCalibrator.from_json(args.calibrator)
                 window = next(extract_sliding_windows(traffic, include_partial=True))
                 if args.attack:
                     window = CounterfactualTwinEngine(seed=args.seed).generate(window, args.attack, calibrator=cal)
-                prediction = model.predict_and_explain(window, cal, force_explain=True, max_new_tokens=args.max_new_tokens)
+                prediction = model.predict_and_explain(window, cal, task_type=args.task_type,
+                    force_explain=True, max_new_tokens=args.max_new_tokens)
                 result = dict(alert=prediction.alert.model_dump(mode="json"), raw_llm_explanation=prediction.raw_text,
                               used_llm=prediction.used_llm, used_fallback=prediction.used_fallback)
             else:

@@ -263,6 +263,33 @@ def test_benchmark_reports(trained_model, split_data, sessions, tmp_path):
         assert "RandomBaseline" in (tmp_path / f"{stem}.md").read_text(encoding="utf-8")
 
 
+@pytest.mark.parametrize("task", ["T1_detect_localize_json", "T2_protocol_semantic_explain"])
+@pytest.mark.parametrize("saved_calibrator", [False, True])
+def test_infer_cli_calibrator_and_task_type(tmp_path, capsys, monkeypatch, sessions, task, saved_calibrator):
+    import can_llm_ids.cli.main as cli
+    cal, traffic = split_normal_preamble(sessions["Sonata"])
+    path = tmp_path / "calibrator.json"
+    cal.to_json(path)
+    calls = []
+    def predict(window, received_cal, **kwargs):
+        calls.append((received_cal, kwargs))
+        return SimpleNamespace(alert=AlertOutput(alert=False, severity="none", attack_type="Normal",
+            confidence=1., anomalous_frame_indices=[], target_can_ids=[], forensic_summary="Normal."),
+            raw_text="Protocol explanation.", used_llm=True, used_fallback=False)
+    monkeypatch.setattr(cli, "_model", lambda args: SimpleNamespace(predict_and_explain=predict))
+    monkeypatch.setattr(cli, "_read_frames", lambda *args: traffic)
+    args = ["infer", "--input", "recording.csv", "--task-type", task]
+    if saved_calibrator:
+        args.extend(["--calibrator", str(path)])
+    assert main(args) == 0
+    received, kwargs = calls[0]
+    assert received.mode == (cal.mode if saved_calibrator else OnlineVehicleCalibrator.uncalibrated().mode)
+    assert kwargs == dict(task_type=task, force_explain=True, max_new_tokens=640)
+    assert json.loads(capsys.readouterr().out)["raw_llm_explanation"] == "Protocol explanation."
+    defaults = cli._parser().parse_args(["infer", "--input", "recording.csv"])
+    assert defaults.task_type == "T1_detect_localize_json" and defaults.calibrator is None
+
+
 def test_cli_end_to_end(tmp_path, capsys):
     data, artifacts, reports = tmp_path / "data", tmp_path / "artifacts", tmp_path / "reports"
     assert main(["prepare-data", "--synthetic-vehicles", "Sonata,Soul,Spark", "--duration-sec", "12", "--output-dir", str(data)]) == 0

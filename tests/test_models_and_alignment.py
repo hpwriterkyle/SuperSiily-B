@@ -294,6 +294,35 @@ def test_fast_path_generation_left_padding_and_fallback(tokenizer, monkeypatch):
     assert not parsed.used_fallback and parsed.alert == skipped.alert
 
 
+@pytest.mark.parametrize("indices,targets,expected", [
+    ([0, 1, 3], ["0x123"], [0, 3]),
+    ([0, 3], ["0x123", "0x777"], [0, 3]),
+    ([0, 1, 3], ["0x123", "0x124"], [0, 1, 3]),
+    ([0, 1, 3], ["0x777"], None),
+    ([0, 5], ["0x123"], None),
+    ([-1, 0], ["0x123"], None),
+])
+def test_inference_reconciles_interleaved_frames_without_overriding_llm(
+        tokenizer, monkeypatch, indices, targets, expected):
+    model = make_model(tokenizer)
+    # A normal fast-path decision must not overwrite a forced LLM attack.
+    model.calibration_thresholds["window_threshold"] = 1.
+    raw = json.dumps(dict(alert=True, severity="high", attack_type="DoS", confidence=.9,
+        anomalous_frame_indices=indices, target_can_ids=targets, forensic_summary="Observed burst."))
+    budgets = []
+    def generate(*args, **kwargs):
+        budgets.append(kwargs["max_new_tokens"])
+        return [raw]
+    monkeypatch.setattr(model, "generate_response", generate)
+    result = model.predict_and_explain(window(5), force_explain=True)
+    assert budgets == [640] and result.raw_text == raw and result.used_llm
+    assert result.used_fallback == (expected is None)
+    if expected is not None:
+        assert result.alert.alert
+        assert result.alert.anomalous_frame_indices == expected
+        assert set(result.alert.target_can_ids) == {f"0x{int(window(5).arbitration_ids[i]):03X}" for i in expected}
+
+
 @pytest.mark.parametrize("save_dtype", [torch.float32, torch.bfloat16])
 def test_portable_multishard_roundtrip(tokenizer, tmp_path, save_dtype):
     model = make_model(tokenizer).eval()

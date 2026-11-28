@@ -93,7 +93,7 @@ def _llm_audit(model, windows, cals, limit, seed):
     records, true, predicted, valid = [], [], [], []
     for i in indices:
         w = windows[i]
-        prediction = model.predict_and_explain(w, cals[i], force_explain=True, max_new_tokens=384)
+        prediction = model.predict_and_explain(w, cals[i], force_explain=True, max_new_tokens=640)
         checks = evaluate_explanation_consistency(w, cals[i], prediction)
         mask = np.zeros(len(w), bool)
         if checks["json_valid"]:
