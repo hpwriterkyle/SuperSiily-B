@@ -1,0 +1,699 @@
+{
+  "evaluation": "lovo",
+  "held_out_vehicle": "Spark",
+  "seen_vehicles": [
+    "Sonata",
+    "Soul"
+  ],
+  "fit_vehicles": [
+    "Sonata",
+    "Soul"
+  ],
+  "validation_vehicles": [
+    "Sonata",
+    "Soul"
+  ],
+  "test_vehicles": [
+    "Spark"
+  ],
+  "seed": 42,
+  "recording_counts": {
+    "Sonata": 1,
+    "Soul": 1,
+    "Spark": 1
+  },
+  "calibration_available": true,
+  "model_training_provenance": "Caller must supply a checkpoint trained only on seen vehicles; runner never fits Qwen.",
+  "modes": {
+    "calibrated_5s": {
+      "test_windows": 149,
+      "models": {
+        "CANQwenModel": {
+          "f1": 0.8235294117647058,
+          "precision": 1.0,
+          "recall": 0.7,
+          "accuracy": 0.8993288590604027,
+          "fpr": 0.0,
+          "tpr": 0.7,
+          "roc_auc": 0.9529292929292928,
+          "pr_auc": 0.9383001294875747,
+          "tp": 35,
+          "fp": 0,
+          "tn": 99,
+          "fn": 15,
+          "prevalence": 0.33557046979865773,
+          "random_coinflip_f1": 0.8032128514056226,
+          "random_stratified_f1": 0.33557046979865773,
+          "f1_gain_over_random_coinflip": 0.020316560359083247,
+          "auc_gain_over_random": 0.45292929292929285,
+          "frame_f1": 0.8235294117647058,
+          "frame_precision": 1.0,
+          "frame_recall": 0.7,
+          "frame_iou": 0.7,
+          "window_threshold": 0.998719334602356,
+          "frame_threshold": 0.9099799990653992,
+          "explanation": {
+            "sample_count": 8,
+            "used_llm": 1.0,
+            "json_valid": 0.0,
+            "schema_valid": 0.0,
+            "index_in_bounds": 0.0,
+            "target_id_consistent": 0.0,
+            "alert_label_matches_truth": 0.0,
+            "llm_frame_iou": 0.0,
+            "localization": {
+              "frame_f1": 0.0,
+              "frame_precision": 0.0,
+              "frame_recall": 0.0,
+              "frame_iou": 0.0
+            },
+            "samples": [
+              {
+                "window_index": 86,
+                "used_llm": true,
+                "json_valid": false,
+                "schema_valid": false,
+                "index_in_bounds": false,
+                "target_id_consistent": false,
+                "alert_label_matches_truth": false,
+                "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+                "alert": {
+                  "alert": false,
+                  "severity": "none",
+                  "attack_type": "Normal",
+                  "confidence": 0.9784397426992655,
+                  "anomalous_frame_indices": [],
+                  "target_can_ids": [],
+                  "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+                }
+              },
+              {
+                "window_index": 20,
+                "used_llm": true,
+                "json_valid": false,
+                "schema_valid": false,
+                "index_in_bounds": false,
+                "target_id_consistent": false,
+                "alert_label_matches_truth": false,
+                "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+                "alert": {
+                  "alert": true,
+                  "severity": "medium",
+                  "attack_type": "DoS",
+                  "confidence": 0.9998633861541748,
+                  "anomalous_frame_indices": [
+                    61
+                  ],
+                  "target_can_ids": [
+                    "0x000"
+                  ],
+                  "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+                }
+              },
+              {
+                "window_index": 32,
+                "used_llm": true,
+                "json_valid": false,
+                "schema_valid": false,
+                "index_in_bounds": false,
+                "target_id_consistent": false,
+                "alert_label_matches_truth": false,
+                "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+                "alert": {
+                  "alert": false,
+                  "severity": "none",
+                  "attack_type": "Normal",
+                  "confidence": 0.9687751475721598,
+                  "anomalous_frame_indices": [],
+                  "target_can_ids": [],
+                  "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+                }
+              },
+              {
+                "window_index": 46,
+                "used_llm": true,
+                "json_valid": false,
+                "schema_valid": false,
+                "index_in_bounds": false,
+                "target_id_consistent": false,
+                "alert_label_matches_truth": false,
+                "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+                "alert": {
+                  "alert": true,
+                  "severity": "medium",
+                  "attack_type": "Spoofing",
+                  "confidence": 0.9991655349731445,
+                  "anomalous_frame_indices": [
+                    6
+                  ],
+                  "target_can_ids": [
+                    "0x3AF"
+                  ],
+                  "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+                }
+              },
+              {
+                "window_index": 117,
+                "used_llm": true,
+                "json_valid": false,
+                "schema_valid": false,
+                "index_in_bounds": false,
+                "target_id_consistent": false,
+                "alert_label_matches_truth": false,
+                "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+                "alert": {
+                  "alert": false,
+                  "severity": "none",
+                  "attack_type": "Normal",
+                  "confidence": 0.9999732356718596,
+                  "anomalous_frame_indices": [],
+                  "target_can_ids": [],
+                  "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+                }
+              },
+              {
+                "window_index": 26,
+                "used_llm": true,
+                "json_valid": false,
+                "schema_valid": false,
+                "index_in_bounds": false,
+                "target_id_consistent": false,
+                "alert_label_matches_truth": false,
+                "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+                "alert": {
+                  "alert": false,
+                  "severity": "none",
+                  "attack_type": "Normal",
+                  "confidence": 0.9188779443502426,
+                  "anomalous_frame_indices": [],
+                  "target_can_ids": [],
+                  "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+                }
+              },
+              {
+                "window_index": 27,
+                "used_llm": true,
+                "json_valid": false,
+                "schema_valid": false,
+                "index_in_bounds": false,
+                "target_id_consistent": false,
+                "alert_label_matches_truth": false,
+                "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+                "alert": {
+                  "alert": false,
+                  "severity": "none",
+                  "attack_type": "Normal",
+                  "confidence": 0.9359646961092949,
+                  "anomalous_frame_indices": [],
+                  "target_can_ids": [],
+                  "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+                }
+              },
+              {
+                "window_index": 121,
+                "used_llm": true,
+                "json_valid": false,
+                "schema_valid": false,
+                "index_in_bounds": false,
+                "target_id_consistent": false,
+                "alert_label_matches_truth": false,
+                "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+                "alert": {
+                  "alert": true,
+                  "severity": "medium",
+                  "attack_type": "Spoofing",
+                  "confidence": 0.9996265172958374,
+                  "anomalous_frame_indices": [
+                    34
+                  ],
+                  "target_can_ids": [
+                    "0x517"
+                  ],
+                  "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+                }
+              }
+            ]
+          },
+          "beats_random_auc": true,
+          "beats_random_f1": true,
+          "beats_random_analytical_f1": true
+        },
+        "RandomBaseline": {
+          "f1": 0.33613445378151263,
+          "precision": 0.2898550724637681,
+          "recall": 0.4,
+          "accuracy": 0.4697986577181208,
+          "fpr": 0.494949494949495,
+          "tpr": 0.4,
+          "roc_auc": 0.5147474747474747,
+          "pr_auc": 0.44740177477255505,
+          "tp": 20,
+          "fp": 49,
+          "tn": 50,
+          "fn": 30,
+          "prevalence": 0.33557046979865773,
+          "random_coinflip_f1": 0.8032128514056226,
+          "random_stratified_f1": 0.33557046979865773,
+          "f1_gain_over_random_coinflip": -0.46707839762410996,
+          "auc_gain_over_random": 0.014747474747474731,
+          "frame_f1": 0.010382059800664452,
+          "frame_precision": 0.005245488879563575,
+          "frame_recall": 0.5,
+          "frame_iou": 0.01588563796298817,
+          "window_threshold": 0.5,
+          "frame_threshold": 0.5,
+          "analytical": {
+            "roc_auc": 0.5,
+            "coinflip_f1": 0.8032128514056226,
+            "prevalence_matched_f1": 0.33557046979865773
+          },
+          "monte_carlo": {
+            "f1": 0.33613445378151263,
+            "roc_auc": 0.5147474747474747,
+            "fpr": 0.494949494949495,
+            "precision": 0.2898550724637681,
+            "recall": 0.4
+          },
+          "beats_random_auc": true,
+          "beats_random_f1": false,
+          "beats_random_analytical_f1": false
+        },
+        "StatEntropyIDS": {
+          "f1": 0.8636363636363636,
+          "precision": 1.0,
+          "recall": 0.76,
+          "accuracy": 0.9194630872483222,
+          "fpr": 0.0,
+          "tpr": 0.76,
+          "roc_auc": 0.9971717171717172,
+          "pr_auc": 0.9945783121640266,
+          "tp": 38,
+          "fp": 0,
+          "tn": 99,
+          "fn": 12,
+          "prevalence": 0.33557046979865773,
+          "random_coinflip_f1": 0.8032128514056226,
+          "random_stratified_f1": 0.33557046979865773,
+          "f1_gain_over_random_coinflip": 0.06042351223074105,
+          "auc_gain_over_random": 0.49717171717171715,
+          "frame_f1": 0.7157894736842105,
+          "frame_precision": 0.7555555555555555,
+          "frame_recall": 0.68,
+          "frame_iou": 0.58,
+          "window_threshold": 0.9569908406426257,
+          "frame_threshold": 0.9983321064361663,
+          "beats_random_auc": true,
+          "beats_random_f1": true,
+          "beats_random_analytical_f1": true
+        },
+        "ResCNNBiLSTMIDS": {
+          "f1": 0.49411764705882355,
+          "precision": 0.6,
+          "recall": 0.42,
+          "accuracy": 0.7114093959731543,
+          "fpr": 0.1414141414141414,
+          "tpr": 0.42,
+          "roc_auc": 0.7951515151515152,
+          "pr_auc": 0.6624458040748697,
+          "tp": 21,
+          "fp": 14,
+          "tn": 85,
+          "fn": 29,
+          "prevalence": 0.33557046979865773,
+          "random_coinflip_f1": 0.8032128514056226,
+          "random_stratified_f1": 0.33557046979865773,
+          "f1_gain_over_random_coinflip": -0.30909520434679905,
+          "auc_gain_over_random": 0.29515151515151516,
+          "frame_f1": 0.27586206896551724,
+          "frame_precision": 1.0,
+          "frame_recall": 0.16,
+          "frame_iou": 0.16,
+          "window_threshold": 0.8235864639282227,
+          "frame_threshold": 0.8587697744369507,
+          "beats_random_auc": true,
+          "beats_random_f1": true,
+          "beats_random_analytical_f1": false
+        },
+        "PureCANTransformerIDS": {
+          "f1": 0.8888888888888888,
+          "precision": 1.0,
+          "recall": 0.8,
+          "accuracy": 0.9328859060402684,
+          "fpr": 0.0,
+          "tpr": 0.8,
+          "roc_auc": 0.9666666666666666,
+          "pr_auc": 0.9552576068555226,
+          "tp": 40,
+          "fp": 0,
+          "tn": 99,
+          "fn": 10,
+          "prevalence": 0.33557046979865773,
+          "random_coinflip_f1": 0.8032128514056226,
+          "random_stratified_f1": 0.33557046979865773,
+          "f1_gain_over_random_coinflip": 0.08567603748326624,
+          "auc_gain_over_random": 0.46666666666666656,
+          "frame_f1": 0.8888888888888888,
+          "frame_precision": 1.0,
+          "frame_recall": 0.8,
+          "frame_iou": 0.8,
+          "window_threshold": 0.5776227712631226,
+          "frame_threshold": 0.9127668142318726,
+          "beats_random_auc": true,
+          "beats_random_f1": true,
+          "beats_random_analytical_f1": true
+        }
+      }
+    },
+    "cold_start_0s": {
+      "test_windows": 149,
+      "models": {
+        "CANQwenModel": {
+          "f1": 0.75,
+          "precision": 1.0,
+          "recall": 0.6,
+          "accuracy": 0.8657718120805369,
+          "fpr": 0.0,
+          "tpr": 0.6,
+          "roc_auc": 0.8981818181818182,
+          "pr_auc": 0.8642943518314578,
+          "tp": 30,
+          "fp": 0,
+          "tn": 99,
+          "fn": 20,
+          "prevalence": 0.33557046979865773,
+          "random_coinflip_f1": 0.8032128514056226,
+          "random_stratified_f1": 0.33557046979865773,
+          "f1_gain_over_random_coinflip": -0.053212851405622597,
+          "auc_gain_over_random": 0.3981818181818182,
+          "frame_f1": 0.7341772151898734,
+          "frame_precision": 1.0,
+          "frame_recall": 0.58,
+          "frame_iou": 0.58,
+          "window_threshold": 0.998719334602356,
+          "frame_threshold": 0.9099799990653992,
+          "explanation": {
+            "sample_count": 8,
+            "used_llm": 1.0,
+            "json_valid": 0.0,
+            "schema_valid": 0.0,
+            "index_in_bounds": 0.0,
+            "target_id_consistent": 0.0,
+            "alert_label_matches_truth": 0.0,
+            "llm_frame_iou": 0.0,
+            "localization": {
+              "frame_f1": 0.0,
+              "frame_precision": 0.0,
+              "frame_recall": 0.0,
+              "frame_iou": 0.0
+            },
+            "samples": [
+              {
+                "window_index": 86,
+                "used_llm": true,
+                "json_valid": false,
+                "schema_valid": false,
+                "index_in_bounds": false,
+                "target_id_consistent": false,
+                "alert_label_matches_truth": false,
+                "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+                "alert": {
+                  "alert": false,
+                  "severity": "none",
+                  "attack_type": "Normal",
+                  "confidence": 0.9783649649471045,
+                  "anomalous_frame_indices": [],
+                  "target_can_ids": [],
+                  "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+                }
+              },
+              {
+                "window_index": 20,
+                "used_llm": true,
+                "json_valid": false,
+                "schema_valid": false,
+                "index_in_bounds": false,
+                "target_id_consistent": false,
+                "alert_label_matches_truth": false,
+                "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+                "alert": {
+                  "alert": true,
+                  "severity": "medium",
+                  "attack_type": "DoS",
+                  "confidence": 0.9998657703399658,
+                  "anomalous_frame_indices": [
+                    61
+                  ],
+                  "target_can_ids": [
+                    "0x000"
+                  ],
+                  "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+                }
+              },
+              {
+                "window_index": 32,
+                "used_llm": true,
+                "json_valid": false,
+                "schema_valid": false,
+                "index_in_bounds": false,
+                "target_id_consistent": false,
+                "alert_label_matches_truth": false,
+                "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+                "alert": {
+                  "alert": false,
+                  "severity": "none",
+                  "attack_type": "Normal",
+                  "confidence": 0.9690144956111908,
+                  "anomalous_frame_indices": [],
+                  "target_can_ids": [],
+                  "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+                }
+              },
+              {
+                "window_index": 46,
+                "used_llm": true,
+                "json_valid": false,
+                "schema_valid": false,
+                "index_in_bounds": false,
+                "target_id_consistent": false,
+                "alert_label_matches_truth": false,
+                "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+                "alert": {
+                  "alert": false,
+                  "severity": "none",
+                  "attack_type": "Normal",
+                  "confidence": 0.6297791302204132,
+                  "anomalous_frame_indices": [],
+                  "target_can_ids": [],
+                  "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+                }
+              },
+              {
+                "window_index": 117,
+                "used_llm": true,
+                "json_valid": false,
+                "schema_valid": false,
+                "index_in_bounds": false,
+                "target_id_consistent": false,
+                "alert_label_matches_truth": false,
+                "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+                "alert": {
+                  "alert": false,
+                  "severity": "none",
+                  "attack_type": "Normal",
+                  "confidence": 0.999973263578795,
+                  "anomalous_frame_indices": [],
+                  "target_can_ids": [],
+                  "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+                }
+              },
+              {
+                "window_index": 26,
+                "used_llm": true,
+                "json_valid": false,
+                "schema_valid": false,
+                "index_in_bounds": false,
+                "target_id_consistent": false,
+                "alert_label_matches_truth": false,
+                "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+                "alert": {
+                  "alert": false,
+                  "severity": "none",
+                  "attack_type": "Normal",
+                  "confidence": 0.9156399741768837,
+                  "anomalous_frame_indices": [],
+                  "target_can_ids": [],
+                  "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+                }
+              },
+              {
+                "window_index": 27,
+                "used_llm": true,
+                "json_valid": false,
+                "schema_valid": false,
+                "index_in_bounds": false,
+                "target_id_consistent": false,
+                "alert_label_matches_truth": false,
+                "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+                "alert": {
+                  "alert": false,
+                  "severity": "none",
+                  "attack_type": "Normal",
+                  "confidence": 0.936418354511261,
+                  "anomalous_frame_indices": [],
+                  "target_can_ids": [],
+                  "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+                }
+              },
+              {
+                "window_index": 121,
+                "used_llm": true,
+                "json_valid": false,
+                "schema_valid": false,
+                "index_in_bounds": false,
+                "target_id_consistent": false,
+                "alert_label_matches_truth": false,
+                "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+                "alert": {
+                  "alert": false,
+                  "severity": "none",
+                  "attack_type": "Normal",
+                  "confidence": 0.08109360933303833,
+                  "anomalous_frame_indices": [],
+                  "target_can_ids": [],
+                  "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+                }
+              }
+            ]
+          },
+          "beats_random_auc": true,
+          "beats_random_f1": true,
+          "beats_random_analytical_f1": false
+        },
+        "RandomBaseline": {
+          "f1": 0.33613445378151263,
+          "precision": 0.2898550724637681,
+          "recall": 0.4,
+          "accuracy": 0.4697986577181208,
+          "fpr": 0.494949494949495,
+          "tpr": 0.4,
+          "roc_auc": 0.5147474747474747,
+          "pr_auc": 0.44740177477255505,
+          "tp": 20,
+          "fp": 49,
+          "tn": 50,
+          "fn": 30,
+          "prevalence": 0.33557046979865773,
+          "random_coinflip_f1": 0.8032128514056226,
+          "random_stratified_f1": 0.33557046979865773,
+          "f1_gain_over_random_coinflip": -0.46707839762410996,
+          "auc_gain_over_random": 0.014747474747474731,
+          "frame_f1": 0.010382059800664452,
+          "frame_precision": 0.005245488879563575,
+          "frame_recall": 0.5,
+          "frame_iou": 0.01588563796298817,
+          "window_threshold": 0.5,
+          "frame_threshold": 0.5,
+          "analytical": {
+            "roc_auc": 0.5,
+            "coinflip_f1": 0.8032128514056226,
+            "prevalence_matched_f1": 0.33557046979865773
+          },
+          "monte_carlo": {
+            "f1": 0.33613445378151263,
+            "roc_auc": 0.5147474747474747,
+            "fpr": 0.494949494949495,
+            "precision": 0.2898550724637681,
+            "recall": 0.4
+          },
+          "beats_random_auc": true,
+          "beats_random_f1": false,
+          "beats_random_analytical_f1": false
+        },
+        "StatEntropyIDS": {
+          "f1": 0.0392156862745098,
+          "precision": 1.0,
+          "recall": 0.02,
+          "accuracy": 0.6711409395973155,
+          "fpr": 0.0,
+          "tpr": 0.02,
+          "roc_auc": 0.8252525252525252,
+          "pr_auc": 0.7030535148952671,
+          "tp": 1,
+          "fp": 0,
+          "tn": 99,
+          "fn": 49,
+          "prevalence": 0.33557046979865773,
+          "random_coinflip_f1": 0.8032128514056226,
+          "random_stratified_f1": 0.33557046979865773,
+          "f1_gain_over_random_coinflip": -0.7639971651311128,
+          "auc_gain_over_random": 0.32525252525252524,
+          "frame_f1": 0.3333333333333333,
+          "frame_precision": 1.0,
+          "frame_recall": 0.2,
+          "frame_iou": 0.2,
+          "window_threshold": 0.9569908406426257,
+          "frame_threshold": 0.9983321064361663,
+          "beats_random_auc": true,
+          "beats_random_f1": false,
+          "beats_random_analytical_f1": false
+        },
+        "ResCNNBiLSTMIDS": {
+          "f1": 0.49411764705882355,
+          "precision": 0.6,
+          "recall": 0.42,
+          "accuracy": 0.7114093959731543,
+          "fpr": 0.1414141414141414,
+          "tpr": 0.42,
+          "roc_auc": 0.7967676767676767,
+          "pr_auc": 0.6646509717344209,
+          "tp": 21,
+          "fp": 14,
+          "tn": 85,
+          "fn": 29,
+          "prevalence": 0.33557046979865773,
+          "random_coinflip_f1": 0.8032128514056226,
+          "random_stratified_f1": 0.33557046979865773,
+          "f1_gain_over_random_coinflip": -0.30909520434679905,
+          "auc_gain_over_random": 0.2967676767676767,
+          "frame_f1": 0.27586206896551724,
+          "frame_precision": 1.0,
+          "frame_recall": 0.16,
+          "frame_iou": 0.16,
+          "window_threshold": 0.8235864639282227,
+          "frame_threshold": 0.8587697744369507,
+          "beats_random_auc": true,
+          "beats_random_f1": true,
+          "beats_random_analytical_f1": false
+        },
+        "PureCANTransformerIDS": {
+          "f1": 0.75,
+          "precision": 1.0,
+          "recall": 0.6,
+          "accuracy": 0.8657718120805369,
+          "fpr": 0.0,
+          "tpr": 0.6,
+          "roc_auc": 0.905050505050505,
+          "pr_auc": 0.8722057023846915,
+          "tp": 30,
+          "fp": 0,
+          "tn": 99,
+          "fn": 20,
+          "prevalence": 0.33557046979865773,
+          "random_coinflip_f1": 0.8032128514056226,
+          "random_stratified_f1": 0.33557046979865773,
+          "f1_gain_over_random_coinflip": -0.053212851405622597,
+          "auc_gain_over_random": 0.405050505050505,
+          "frame_f1": 0.75,
+          "frame_precision": 1.0,
+          "frame_recall": 0.6,
+          "frame_iou": 0.6,
+          "window_threshold": 0.5776227712631226,
+          "frame_threshold": 0.9127668142318726,
+          "beats_random_auc": true,
+          "beats_random_f1": true,
+          "beats_random_analytical_f1": false
+        }
+      }
+    }
+  }
+}

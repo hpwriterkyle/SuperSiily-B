@@ -1,0 +1,387 @@
+{
+  "evaluation": "single_dataset",
+  "seed": 42,
+  "test_windows": 48,
+  "models": {
+    "CANQwenModel": {
+      "f1": 0.896551724137931,
+      "precision": 1.0,
+      "recall": 0.8125,
+      "accuracy": 0.9375,
+      "fpr": 0.0,
+      "tpr": 0.8125,
+      "roc_auc": 0.95703125,
+      "pr_auc": 0.9490942028985507,
+      "tp": 13,
+      "fp": 0,
+      "tn": 32,
+      "fn": 3,
+      "prevalence": 0.3333333333333333,
+      "random_coinflip_f1": 0.8,
+      "random_stratified_f1": 0.3333333333333333,
+      "f1_gain_over_random_coinflip": 0.096551724137931,
+      "auc_gain_over_random": 0.45703125,
+      "frame_f1": 0.7692307692307693,
+      "frame_precision": 1.0,
+      "frame_recall": 0.625,
+      "frame_iou": 0.625,
+      "window_threshold": 0.998719334602356,
+      "frame_threshold": 0.9099799990653992,
+      "explanation": {
+        "sample_count": 10,
+        "used_llm": 1.0,
+        "json_valid": 0.0,
+        "schema_valid": 0.0,
+        "index_in_bounds": 0.0,
+        "target_id_consistent": 0.0,
+        "alert_label_matches_truth": 0.0,
+        "llm_frame_iou": 0.0,
+        "localization": {
+          "frame_f1": 0.0,
+          "frame_precision": 0.0,
+          "frame_recall": 0.0,
+          "frame_iou": 0.0
+        },
+        "samples": [
+          {
+            "window_index": 46,
+            "used_llm": true,
+            "json_valid": false,
+            "schema_valid": false,
+            "index_in_bounds": false,
+            "target_id_consistent": false,
+            "alert_label_matches_truth": false,
+            "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+            "alert": {
+              "alert": false,
+              "severity": "none",
+              "attack_type": "Normal",
+              "confidence": 0.999976990660798,
+              "anomalous_frame_indices": [],
+              "target_can_ids": [],
+              "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+            }
+          },
+          {
+            "window_index": 29,
+            "used_llm": true,
+            "json_valid": false,
+            "schema_valid": false,
+            "index_in_bounds": false,
+            "target_id_consistent": false,
+            "alert_label_matches_truth": false,
+            "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+            "alert": {
+              "alert": true,
+              "severity": "medium",
+              "attack_type": "Masquerade",
+              "confidence": 0.9999204874038696,
+              "anomalous_frame_indices": [
+                14
+              ],
+              "target_can_ids": [
+                "0x62C"
+              ],
+              "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+            }
+          },
+          {
+            "window_index": 28,
+            "used_llm": true,
+            "json_valid": false,
+            "schema_valid": false,
+            "index_in_bounds": false,
+            "target_id_consistent": false,
+            "alert_label_matches_truth": false,
+            "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+            "alert": {
+              "alert": false,
+              "severity": "none",
+              "attack_type": "Normal",
+              "confidence": 0.9999711890777689,
+              "anomalous_frame_indices": [],
+              "target_can_ids": [],
+              "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+            }
+          },
+          {
+            "window_index": 8,
+            "used_llm": true,
+            "json_valid": false,
+            "schema_valid": false,
+            "index_in_bounds": false,
+            "target_id_consistent": false,
+            "alert_label_matches_truth": false,
+            "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+            "alert": {
+              "alert": true,
+              "severity": "medium",
+              "attack_type": "Fuzzy",
+              "confidence": 0.9999879598617554,
+              "anomalous_frame_indices": [
+                7
+              ],
+              "target_can_ids": [
+                "0x2F9"
+              ],
+              "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+            }
+          },
+          {
+            "window_index": 10,
+            "used_llm": true,
+            "json_valid": false,
+            "schema_valid": false,
+            "index_in_bounds": false,
+            "target_id_consistent": false,
+            "alert_label_matches_truth": false,
+            "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+            "alert": {
+              "alert": false,
+              "severity": "none",
+              "attack_type": "Normal",
+              "confidence": 0.999978083807946,
+              "anomalous_frame_indices": [],
+              "target_can_ids": [],
+              "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+            }
+          },
+          {
+            "window_index": 20,
+            "used_llm": true,
+            "json_valid": false,
+            "schema_valid": false,
+            "index_in_bounds": false,
+            "target_id_consistent": false,
+            "alert_label_matches_truth": false,
+            "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+            "alert": {
+              "alert": true,
+              "severity": "medium",
+              "attack_type": "DoS",
+              "confidence": 0.9998432397842407,
+              "anomalous_frame_indices": [
+                61
+              ],
+              "target_can_ids": [
+                "0x000"
+              ],
+              "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+            }
+          },
+          {
+            "window_index": 40,
+            "used_llm": true,
+            "json_valid": false,
+            "schema_valid": false,
+            "index_in_bounds": false,
+            "target_id_consistent": false,
+            "alert_label_matches_truth": false,
+            "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+            "alert": {
+              "alert": false,
+              "severity": "none",
+              "attack_type": "Normal",
+              "confidence": 0.9999640814749,
+              "anomalous_frame_indices": [],
+              "target_can_ids": [],
+              "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+            }
+          },
+          {
+            "window_index": 32,
+            "used_llm": true,
+            "json_valid": false,
+            "schema_valid": false,
+            "index_in_bounds": false,
+            "target_id_consistent": false,
+            "alert_label_matches_truth": false,
+            "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+            "alert": {
+              "alert": true,
+              "severity": "medium",
+              "attack_type": "Spoofing",
+              "confidence": 0.9996427297592163,
+              "anomalous_frame_indices": [
+                53
+              ],
+              "target_can_ids": [
+                "0x1D8"
+              ],
+              "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+            }
+          },
+          {
+            "window_index": 39,
+            "used_llm": true,
+            "json_valid": false,
+            "schema_valid": false,
+            "index_in_bounds": false,
+            "target_id_consistent": false,
+            "alert_label_matches_truth": false,
+            "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+            "alert": {
+              "alert": false,
+              "severity": "none",
+              "attack_type": "Normal",
+              "confidence": 0.002609431743621826,
+              "anomalous_frame_indices": [],
+              "target_can_ids": [],
+              "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+            }
+          },
+          {
+            "window_index": 5,
+            "used_llm": true,
+            "json_valid": false,
+            "schema_valid": false,
+            "index_in_bounds": false,
+            "target_id_consistent": false,
+            "alert_label_matches_truth": false,
+            "raw_text": "��ad\": CAN\"0x222,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2,\":2",
+            "alert": {
+              "alert": true,
+              "severity": "medium",
+              "attack_type": "DoS",
+              "confidence": 0.9999641180038452,
+              "anomalous_frame_indices": [
+                61
+              ],
+              "target_can_ids": [
+                "0x000"
+              ],
+              "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+            }
+          }
+        ]
+      },
+      "beats_random_auc": true,
+      "beats_random_f1": true,
+      "beats_random_analytical_f1": true
+    },
+    "RandomBaseline": {
+      "f1": 0.4,
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "accuracy": 0.5,
+      "fpr": 0.5,
+      "tpr": 0.5,
+      "roc_auc": 0.541015625,
+      "pr_auc": 0.4812531580196211,
+      "tp": 8,
+      "fp": 16,
+      "tn": 16,
+      "fn": 8,
+      "prevalence": 0.3333333333333333,
+      "random_coinflip_f1": 0.8,
+      "random_stratified_f1": 0.3333333333333333,
+      "f1_gain_over_random_coinflip": -0.4,
+      "auc_gain_over_random": 0.041015625,
+      "frame_f1": 0.003898635477582846,
+      "frame_precision": 0.001969796454366382,
+      "frame_recall": 0.1875,
+      "frame_iou": 0.0056261140819964355,
+      "window_threshold": 0.5,
+      "frame_threshold": 0.5,
+      "analytical": {
+        "roc_auc": 0.5,
+        "coinflip_f1": 0.8,
+        "prevalence_matched_f1": 0.3333333333333333
+      },
+      "monte_carlo": {
+        "f1": 0.4,
+        "roc_auc": 0.541015625,
+        "fpr": 0.5,
+        "precision": 0.3333333333333333,
+        "recall": 0.5
+      },
+      "beats_random_auc": true,
+      "beats_random_f1": false,
+      "beats_random_analytical_f1": false
+    },
+    "StatEntropyIDS": {
+      "f1": 0.8275862068965517,
+      "precision": 0.9230769230769231,
+      "recall": 0.75,
+      "accuracy": 0.8958333333333334,
+      "fpr": 0.03125,
+      "tpr": 0.75,
+      "roc_auc": 0.97265625,
+      "pr_auc": 0.9543817214440784,
+      "tp": 12,
+      "fp": 1,
+      "tn": 31,
+      "fn": 4,
+      "prevalence": 0.3333333333333333,
+      "random_coinflip_f1": 0.8,
+      "random_stratified_f1": 0.3333333333333333,
+      "f1_gain_over_random_coinflip": 0.027586206896551668,
+      "auc_gain_over_random": 0.47265625,
+      "frame_f1": 0.7428571428571429,
+      "frame_precision": 0.6842105263157895,
+      "frame_recall": 0.8125,
+      "frame_iou": 0.6875,
+      "window_threshold": 0.9591523070906063,
+      "frame_threshold": 0.998082462480393,
+      "beats_random_auc": true,
+      "beats_random_f1": true,
+      "beats_random_analytical_f1": true
+    },
+    "ResCNNBiLSTMIDS": {
+      "f1": 0.6829268292682927,
+      "precision": 0.56,
+      "recall": 0.875,
+      "accuracy": 0.7291666666666666,
+      "fpr": 0.34375,
+      "tpr": 0.875,
+      "roc_auc": 0.8447265625,
+      "pr_auc": 0.7236169977468653,
+      "tp": 14,
+      "fp": 11,
+      "tn": 21,
+      "fn": 2,
+      "prevalence": 0.3333333333333333,
+      "random_coinflip_f1": 0.8,
+      "random_stratified_f1": 0.3333333333333333,
+      "f1_gain_over_random_coinflip": -0.11707317073170731,
+      "auc_gain_over_random": 0.3447265625,
+      "frame_f1": 0.2222222222222222,
+      "frame_precision": 1.0,
+      "frame_recall": 0.125,
+      "frame_iou": 0.125,
+      "window_threshold": 0.8047126531600952,
+      "frame_threshold": 0.979708731174469,
+      "beats_random_auc": true,
+      "beats_random_f1": true,
+      "beats_random_analytical_f1": false
+    },
+    "PureCANTransformerIDS": {
+      "f1": 0.896551724137931,
+      "precision": 1.0,
+      "recall": 0.8125,
+      "accuracy": 0.9375,
+      "fpr": 0.0,
+      "tpr": 0.8125,
+      "roc_auc": 0.953125,
+      "pr_auc": 0.946320564516129,
+      "tp": 13,
+      "fp": 0,
+      "tn": 32,
+      "fn": 3,
+      "prevalence": 0.3333333333333333,
+      "random_coinflip_f1": 0.8,
+      "random_stratified_f1": 0.3333333333333333,
+      "f1_gain_over_random_coinflip": 0.096551724137931,
+      "auc_gain_over_random": 0.453125,
+      "frame_f1": 0.896551724137931,
+      "frame_precision": 1.0,
+      "frame_recall": 0.8125,
+      "frame_iou": 0.8125,
+      "window_threshold": 0.9802986979484558,
+      "frame_threshold": 0.6924450993537903,
+      "beats_random_auc": true,
+      "beats_random_f1": true,
+      "beats_random_analytical_f1": true
+    }
+  }
+}

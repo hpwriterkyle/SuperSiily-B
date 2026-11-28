@@ -1,0 +1,29 @@
+# CAN-Qwen3.5-IDS Architecture & LoRA Configuration (Qwen/Qwen3.5-2B)
+bridge:
+  window_size: 64
+  d_cont: 22
+  d_can: 512
+  num_layers: 4
+  num_heads: 8
+  ffn_intermediate_size: 1536
+  num_rbf_kernels: 16
+  d_llm: 2048
+  num_attack_types: 6
+  dropout: 0.05
+  detach_aux_cue: true
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - in_proj_qkv
+    - in_proj_z
+    - out_proj
+    - gate_proj
+    - up_proj
+    - down_proj

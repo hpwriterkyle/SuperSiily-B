@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "can-llm-ids"
+version = "0.1.0"
+description = "Leakage-safe CAN data and dual-view features for CAN-Qwen3.5-IDS"
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.26", "pydantic>=2", "torch>=2.6", "transformers>=5.2", "peft", "accelerate", "safetensors", "pyyaml>=6", "scikit-learn>=1.4"]
+
+[project.scripts]
+can-llm-ids = "can_llm_ids.cli.main:main"
+
+[project.optional-dependencies]
+quantization = ["bitsandbytes>=0.49"]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "--basetemp=.cache/tmp/pytest"
+cache_dir = ".cache/pytest"
+

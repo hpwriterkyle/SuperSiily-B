@@ -1,0 +1,65 @@
+# AutoDL NVIDIA RTX 4090 (24GB VRAM) Full bf16 Three-Stage Curriculum Config
+# batch_size=8 satisfies StratifiedCANBatchSampler (3/8 = 37.5% benign share); grad_accum_steps=4 -> effective batch 32.
+run_id: autodl_rtx4090_qwen35_2b
+output_root: artifacts
+seed: 42
+mixed_precision: bf16
+gradient_checkpointing: true
+max_shard_size_bytes: 41943039
+target_max_fpr: 0.005
+
+loss_weights:
+  lm_weight: 1.0
+  win_bce_weight: 1.0
+  attack_ce_weight: 0.5
+  frame_focal_weight: 2.0
+  focal_gamma: 2.0
+  focal_alpha: 0.75
+
+stage1:
+  stage: 1
+  epochs: 2
+  max_steps: 800
+  batch_size: 8
+  grad_accum_steps: 4
+  bridge_lr: 0.0005
+  lora_lr: 0.0001
+  weight_decay: 0.01
+  warmup_ratio: 0.08
+  max_grad_norm: 1.0
+  permutation_probability: 0.50
+  clock_probability: 0.35
+  samples_per_epoch: 12800
+  construct_twins: true
+
+stage2:
+  stage: 2
+  epochs: 3
+  max_steps: 2400
+  batch_size: 8
+  grad_accum_steps: 4
+  bridge_lr: 0.0002
+  lora_lr: 0.00015
+  weight_decay: 0.01
+  warmup_ratio: 0.08
+  max_grad_norm: 1.0
+  permutation_probability: 0.65
+  clock_probability: 0.50
+  samples_per_epoch: 25600
+  construct_twins: true
+
+stage3:
+  stage: 3
+  epochs: 2
+  max_steps: 1000
+  batch_size: 8
+  grad_accum_steps: 4
+  bridge_lr: 0.00008
+  lora_lr: 0.00005
+  weight_decay: 0.01
+  warmup_ratio: 0.10
+  max_grad_norm: 1.0
+  permutation_probability: 0.85
+  clock_probability: 0.65
+  samples_per_epoch: 16000
+  construct_twins: true

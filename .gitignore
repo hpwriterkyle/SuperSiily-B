@@ -1,0 +1,43 @@
+# Python & virtual environments
+.venv/
+venv/
+.cache/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+
+# Raw & large processed datasets (never push multi-GB logs to Git)
+data/raw/
+data/processed/
+data/cache/
+*.blf
+*.asc
+*.pcap
+*.parquet
+*.arrow
+
+# Base LLM caches & intermediate optimizer states
+models/base/
+.hf_cache/
+artifacts/runs/*/optimizer.pt
+artifacts/runs/*/scheduler.pt
+artifacts/runs/*/rng_state.pth
+artifacts/runs/*/checkpoint-*/
+
+# Keep exported lightweight weights (<45MB shards), configs, metrics, and logs for AutoDL <-> Local Git sync!
+!artifacts/exported_adapters/
+!artifacts/exported_adapters/**
+!artifacts/reports/
+!artifacts/reports/**
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
