@@ -1,0 +1,14 @@
+{
+  "alert": {
+    "alert": false,
+    "severity": "none",
+    "attack_type": "Normal",
+    "confidence": 0.07807821035385132,
+    "anomalous_frame_indices": [],
+    "target_can_ids": [],
+    "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+  },
+  "raw_llm_explanation": "根据可观测证据，得到以下结果。\n\n### 通信画像\n{\"num_frames\":64,\"duration_ms\":19.757830459594727,\"frame_rate_hz\":3235.475509314444,\"bus_load_pct\":79.1527720450197,\"bus_load_model\":\"500kbps; excludes bit stuffing; zero duration is unknown\",\"active_can_id_count\":23,\"active_can_ids\":[\"0x008\",\"0x01C\",\"0x031\",\"0x04x\",\"0x050\",\"0x060\",\"0x080\",\"0x081\"],\"dominant_can_ids\":[\"0x040\",\"0x053\",\"0x061\"],\"periods\":{\"0x040\":{\"count\":3,\"measured_period_ms\":0.897773590057373,\"calibrated_period_ms\":9.919255665647544,\"interval_count\":2},\"0x053\":{\"count\":2,\"measured_period_ms\":9.919188598632812,\"calibrated_period_ms\":9.999179773559058,\"interval_count\":1},\"0x061\":{\"count\":2,\"measured_period_ms\":10.000787353515625,\"calibrated_period_ms\":9.999225037368776,\"interval_count\":1}}}\n\n### 推断字段角色\n- **0x040**: 实测平均周期 0.897773590057373 ms，对照基线 9.919255665647544 ms。字节 0:0 推断为 constant_padding（） 字节 1:1 推断为 constant_padding（） 字节 2:2 推断为 constant_padding（） 字节 3:3 推断为 constant_padding（）。\n- **0x053**: 实测平均周期 9.919188598632812 ms，对照基线 9.999179773559058 ms。字节 0:0 推断为 constant_padding（） 字节 1:1 推断为 constant_padding（） 字节 2:2 推断为 constant_padding（） 字节 3:3 推断为 constant_padding（）。\n- **0x061**: 实测平均周期 10.000787353515625 ms，对照基线 9.9992",
+  "used_llm": true,
+  "used_fallback": true
+}

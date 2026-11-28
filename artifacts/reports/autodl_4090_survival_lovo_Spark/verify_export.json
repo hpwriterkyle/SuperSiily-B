@@ -1,0 +1,23 @@
+{
+  "verified": true,
+  "files": 8,
+  "base_model": "/root/autodl-tmp/prius-speed-b-20261121/P1_Qwen35对照/large/2B/weights",
+  "contains_frozen_base_weights": false,
+  "extra_metadata": {
+    "compact_base_seed": null,
+    "run_id": "autodl_4090_survival_lovo_Spark",
+    "training_seed": 42
+  },
+  "format": "can-qwen-delta",
+  "format_version": 1,
+  "max_shard_size_bytes": 41943039,
+  "save_dtype": "torch.bfloat16",
+  "shards": [
+    "model-00001-of-00002.safetensors",
+    "model-00002-of-00002.safetensors"
+  ],
+  "tensor_count": 398,
+  "total_tensor_bytes": 71318610,
+  "missing_keys": [],
+  "unexpected_keys": []
+}

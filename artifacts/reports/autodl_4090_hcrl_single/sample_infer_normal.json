@@ -1,0 +1,14 @@
+{
+  "alert": {
+    "alert": false,
+    "severity": "none",
+    "attack_type": "Normal",
+    "confidence": 1.0,
+    "anomalous_frame_indices": [],
+    "target_can_ids": [],
+    "forensic_summary": "实测复核如下。未标注攻击；以下连续性检查供复核，未知不等于合法。已识别的存活计数器未发现断裂。可验证的校验字段均通过检查。{\"counter_break_frame_indices\":[],\"checksum_invalid_frame_indices\":[],\"checksum_verified_count\":16,\"normal_period_count\":64,\"uds_sessions\":[],\"signal_trends\":{\"0x002\":[],\"0x130\":[{\"role\":\"continuous_sensor\",\"byte_start\":0,\"byte_end\":1,\"byte_order\":\"little\",\"trend\":\"oscillating\",\"start\":32780.0,\"end\":32768.0,\"median_abs_delta\":16.0,\"confidence\":\"inferred\"},{\"role\":\"continuous_sensor\",\"byte_start\":4,\"byte_end\":5,\"byte_order\":\"little\",\"trend\":\"oscillating\",\"start\":32768.0,\"end\":32772.0,\"median_abs_delta\":16.0,\"confidence\":\"inferred\"}],\"0x131\":[{\"role\":\"continuous_sensor\",\"byte_start\":0,\"byte_end\":1,\"byte_order\":\"little\",\"trend\":\"oscillating\",\"start\":32768.0,\"end\":32768.0,\"median_abs_delta\":0.0,\"confidence\":\"inferred\"},{\"role\":\"continuous_sensor\",\"byte_start\":4,\"byte_end\":5,\"byte_order\":\"little\",\"trend\":\"oscillating\",\"start\":32768.0,\"end\":32768.0,\"median_abs_delta\":0.0,\"confidence\":\"inferred\"}]}}"
+  },
+  "raw_llm_explanation": "{\"alert\":false,\"severity\":\"none\",\"attack_type\":\"Normal\",\"confidence\":1.0,\"anomalous_frame_indices\":[],\"target_can_ids\":[],\"forensic_summary\":\"实测复核如下。未标注攻击；以下连续性检查供复核，未知不等于合法。已识别的存活计数器未发现断裂。可验证的校验字段均通过检查。{\\\"counter_break_frame_indices\\\":[],\\\"checksum_invalid_frame_indices\\\":[],\\\"checksum_verified_count\\\":16,\\\"normal_period_count\\\":64,\\\"uds_sessions\\\":[],\\\"signal_trends\\\":{\\\"0x002\\\":[],\\\"0x130\\\":[{\\\"role\\\":\\\"continuous_sensor\\\",\\\"byte_start\\\":0,\\\"byte_end\\\":1,\\\"byte_order\\\":\\\"little\\\",\\\"trend\\\":\\\"oscillating\\\",\\\"start\\\":32780.0,\\\"end\\\":32768.0,\\\"median_abs_delta\\\":16.0,\\\"confidence\\\":\\\"inferred\\\"},{\\\"role\\\":\\\"continuous_sensor\\\",\\\"byte_start\\\":4,\\\"byte_end\\\":5,\\\"byte_order\\\":\\\"little\\\",\\\"trend\\\":\\\"oscillating\\\",\\\"start\\\":32768.0,\\\"end\\\":32772.0,\\\"median_abs_delta\\\":16.0,\\\"confidence\\\":\\\"inferred\\\"}],\\\"0x131\\\":[{\\\"role\\\":\\\"continuous_sensor\\\",\\\"byte_start\\\":0,\\\"byte_end\\\":1,\\\"byte_order\\\":\\\"little\\\",\\\"trend\\\":\\\"oscillating\\\",\\\"start\\\":32768.0,\\\"end\\\":32768.0,\\\"median_abs_delta\\\":0.0,\\\"confidence\\\":\\\"inferred\\\"},{\\\"role\\\":\\\"continuous_sensor\\\",\\\"byte_start\\\":4,\\\"byte_end\\\":5,\\\"byte_order\\\":\\\"little\\\",\\\"trend\\\":\\\"oscillating\\\",\\\"start\\\":32768.0,\\\"end\\\":32768.0,\\\"median_abs_delta\\\":0.0,\\\"confidence\\\":\\\"inferred\\\"}]}}\"}",
+  "used_llm": true,
+  "used_fallback": false
+}

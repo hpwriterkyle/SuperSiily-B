@@ -1,0 +1,13 @@
+{
+  "d_can": 512,
+  "d_cont": 22,
+  "d_llm": 2048,
+  "detach_aux_cue": true,
+  "dropout": 0.05,
+  "ffn_intermediate_size": 1536,
+  "num_attack_types": 6,
+  "num_heads": 8,
+  "num_layers": 4,
+  "num_rbf_kernels": 16,
+  "window_size": 64
+}

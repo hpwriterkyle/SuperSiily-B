@@ -1,0 +1,41 @@
+{
+  "alert": {
+    "alert": true,
+    "severity": "critical",
+    "attack_type": "DoS",
+    "confidence": 1.0,
+    "anomalous_frame_indices": [
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42,
+      44,
+      46,
+      48,
+      50,
+      52,
+      54,
+      56,
+      58,
+      60,
+      62
+    ],
+    "target_can_ids": [
+      "0x000"
+    ],
+    "forensic_summary": "实测复核如下。异常定位以教师真值为准；未观察到的异常机制不作推断。{\"total_anomalous_frames\":33,\"representative_frames\":[{\"index\":0,\"can_id\":\"0x000\",\"period_state\":\"baseline_unavailable\",\"deviation_pct\":null,\"phase_split\":false,\"stealth_timing\":false,\"counter_breaks\":[],\"signal_jumps\":[],\"constant_bit_flips\":0,\"high_entropy_payload\":false},{\"index\":2,\"can_id\":\"0x000\",\"period_state\":\"baseline_unavailable\",\"deviation_pct\":null,\"phase_split\":false,\"stealth_timing\":false,\"counter_breaks\":[],\"signal_jumps\":[],\"constant_bit_flips\":0,\"high_entropy_payload\":false},{\"index\":4,\"can_id\":\"0x000\",\"period_state\":\"baseline_unavailable\",\"deviation_pct\":null,\"phase_split\":false,\"stealth_timing\":false,\"counter_breaks\":[],\"signal_jumps\":[],\"constant_bit_flips\":0,\"high_entropy_payload\":false}]}"
+  },
+  "raw_llm_explanation": "{\"alert\":true,\"severity\":\"critical\",\"attack_type\":\"DoS\",\"confidence\":1.0,\"anomalous_frame_indices\":[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,50,52,54,56,58,60,62],\"target_can_ids\":[\"0x000\"],\"forensic_summary\":\"实测复核如下。异常定位以教师真值为准；未观察到的异常机制不作推断。{\\\"total_anomalous_frames\\\":33,\\\"representative_frames\\\":[{\\\"index\\\":0,\\\"can_id\\\":\\\"0x000\\\",\\\"period_state\\\":\\\"baseline_unavailable\\\",\\\"deviation_pct\\\":null,\\\"phase_split\\\":false,\\\"stealth_timing\\\":false,\\\"counter_breaks\\\":[],\\\"signal_jumps\\\":[],\\\"constant_bit_flips\\\":0,\\\"high_entropy_payload\\\":false},{\\\"index\\\":2,\\\"can_id\\\":\\\"0x000\\\",\\\"period_state\\\":\\\"baseline_unavailable\\\",\\\"deviation_pct\\\":null,\\\"phase_split\\\":false,\\\"stealth_timing\\\":false,\\\"counter_breaks\\\":[],\\\"signal_jumps\\\":[],\\\"constant_bit_flips\\\":0,\\\"high_entropy_payload\\\":false},{\\\"index\\\":4,\\\"can_id\\\":\\\"0x000\\\",\\\"period_state\\\":\\\"baseline_unavailable\\\",\\\"deviation_pct\\\":null,\\\"phase_split\\\":false,\\\"stealth_timing\\\":false,\\\"counter_breaks\\\":[],\\\"signal_jumps\\\":[],\\\"constant_bit_flips\\\":0,\\\"high_entropy_payload\\\":false}]}\"}",
+  "used_llm": true,
+  "used_fallback": false
+}

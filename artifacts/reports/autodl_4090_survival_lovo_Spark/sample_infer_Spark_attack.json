@@ -1,0 +1,50 @@
+{
+  "alert": {
+    "alert": true,
+    "severity": "medium",
+    "attack_type": "DoS",
+    "confidence": 1.0,
+    "anomalous_frame_indices": [
+      1,
+      7,
+      16,
+      17,
+      20,
+      22,
+      25,
+      28,
+      29,
+      30,
+      33,
+      35,
+      37,
+      38,
+      40,
+      43,
+      44,
+      45,
+      46,
+      47,
+      49,
+      50,
+      52,
+      54,
+      57,
+      60,
+      62
+    ],
+    "target_can_ids": [
+      "0x0C9",
+      "0x0C5",
+      "0x000",
+      "0x0AA",
+      "0x1A3",
+      "0x1BA",
+      "0x1C3"
+    ],
+    "forensic_summary": "辅助 IDS 判定；尚无经过验证的语言模型取证解释。"
+  },
+  "raw_llm_explanation": "{\"alert\":true,\"severity\":\"critical\",\"attack_type\":\"DoS\",\"confidence\":1.0,\"anomalous_frame_indices\":[0,1,4,5,6,7,9,10,11,12,13,14,17,19,21,22,24,25,26,27,30,32,33,34,35,38,40,42,44,46,48,50,52,54,55,57,59,61,62,63],\"target_can_ids\":[\"0x001\"],\"forensic_summary\":\"根据可观测证据，得到以下结果。异常定位以教师真值为准；未观察到的异常机制不作推断。{\\\"total_anomalous_frames\\\":30,\\\"representative_frames\\\":[{\\\"index\\\":0,\\\"can_id\\\":\\\"0x001\\\",\\\"period_state\\\":\\\"first_occurrence\\\",\\\"deviation_pct\\\":null,\\\"phase_split\\\":false,\\\"stealth_timing\\\":false,\\\"counter_breaks\\\":[],\\\"signal_jumps\\\":[],\\\"constant_bit_flips\\\":0,\\\"high_entropy_payload\\\":false},{\\\"index\\\":1,\\\"can_id\\\":\\\"0x001\\\",\\\"period_state\\\":\\\"baseline_unavailable\\\",\\\"deviation_pct\\\":null,\\\"phase_split\\\":false,\\\"stealth_timing\\\":false,\\\"counter_breaks\\\":[],\\\"signal_jumps\\\":[],\\\"constant_bit_flips\\\":0,\\\"high_entropy_payload\\\":false},{\\\"index\\\":4,\\\"can_id\\\":\\\"0x001\\\",\\\"period_state\\\":\\\"baseline_unavailable\\\",\\\"deviation_pct\\\":null,\\\"phase_split\\\":false,\\\"stealth_timing\\\":false,\\\"counter_breaks\\\":[],\\\"signal_jumps\\\":[],\\\"constant_bit_flips\\\":0,\\\"high_entropy_payload\\\":false}]}\"}",
+  "used_llm": true,
+  "used_fallback": true
+}
