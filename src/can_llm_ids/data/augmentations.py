@@ -42,12 +42,13 @@ class SyncedIDPermutation:
         mapping = {k: k for k in sorted(keys)}
         if force or self.rng.random() < self.probability:
             ordinary = [k for k in sorted(keys) if k <= 0x7FF and k != 0 and k != 0x7DF and not 0x7E0 <= k <= 0x7EF]
-            if len(ordinary) > 0x7D0 - 0x10:
-                raise ValueError("too many standard IDs for collision-free ordinary range")
-            targets = self.rng.choice(np.arange(0x10, 0x7D0), len(ordinary), replace=False)
+            pool = (np.arange(0x10, 0x7D0) if len(ordinary) <= 0x7D0 - 0x10 else
+                    np.array([i for i in range(1, 0x800) if i != 0x7DF and not 0x7E0 <= i <= 0x7EF]))
+            targets = self.rng.choice(pool, len(ordinary), replace=False)
             mapping.update(zip(ordinary, map(int, targets)))
             if 0 in mapping:
-                mapping[0] = 0 if self.rng.random() < .5 else int(self.rng.integers(1, 16))
+                free_low = [i for i in range(1, 16) if i not in set(map(int, targets))]
+                mapping[0] = 0 if not free_low or self.rng.random() < .5 else int(self.rng.choice(free_low))
             used = set(mapping[k] for k in keys if k <= 0x7FF)
             for key in sorted(k for k in keys if k > 0x7FF):
                 candidate = int(self.rng.integers(0x800, 0x20000000))
