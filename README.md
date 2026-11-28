@@ -81,6 +81,37 @@ LOVO 在 `$WORK_DATA_DIR/lovo_seen_Spark` 与 `$WORK_DATA_DIR/lovo_all` 分别�
 
 默认 `AUTO_GIT_PUSH=0`，不执行 Git 写操作。需自动回传时，在上述命令前添加 `AUTO_GIT_PUSH=1 GIT_REMOTE=origin GIT_BRANCH=main`；先配置好 Git 身份与远端认证，确保当前分支就是目标分支且暂存区为空。脚本只暂存本次运行的导出和报告，提交说明包含 run IDs，随后推送。原始日志、模型缓存和基础权重不进入回传目录。推送失败时保留本地结果，不强推。
 
+## Bash 自然语言问题与报文直接推理
+
+更新 AutoDL 上的项目代码后，激活环境并指定已训练导出的 run ID。`--prompt` 添加自定义问题；`--input -` 从标准输入读取报文，可使用 here-document 直接粘贴：
+
+```bash
+cd /root/autodl-tmp/SuperSiily-B
+source /root/autodl-tmp/venv_can_ids/bin/activate
+export HF_HOME=/root/autodl-tmp/huggingface
+export MODELSCOPE_CACHE=/root/autodl-tmp/modelscope
+export HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"
+RUN_ID='替换为实际训练导出的run_id'
+
+can-llm-ids infer \
+  --checkpoint-dir "artifacts/exported_adapters/$RUN_ID" \
+  --base-model Qwen/Qwen3.5-2B \
+  --prompt '请判断这段报文是否异常，分析周期和载荷变化，在取证摘要中用中文说明依据及不确定性。' \
+  --input - --format socketcan <<'CAN'
+(0.000) can0 123#0102030405060708
+(0.010) can0 123#0102030405060709
+(0.020) can0 123#010203040506070A
+(0.021) can0 123#FFFFFFFFFFFFFFFF
+(0.030) can0 123#010203040506070B
+CAN
+```
+
+上述片段仅演示输入格式，不预设正确攻击标签。建议提供真实连续的 64 帧；不足 64 帧支持补齐，超过 64 帧仅分析首个窗口并向 stderr 提示。无 `--calibrator` 时使用冷启动统计。每行必须包含时间戳、CAN ID 和有效载荷，问题通过 `--prompt` 单独传入。
+
+smoke 导出应将 `--base-model Qwen/Qwen3.5-2B` 替换为 `--compact-qwen`，仅检查流程，不用于自然语言回答质量或检测精度评估。正式模型可以加 `--load-in-4bit` 节省显存（需安装 `pip install -e '.[quantization]'`）。
+
+默认仍返回结构化告警 JSON，自定义问题的回答放在 `forensic_summary` 中；`raw_llm_explanation` 保留模型原始输出。检查 `used_fallback`：为 true 时，`alert` 是辅助 IDS 的回退结果，不应把它当成语言模型对问题的有效回答。希望生成协议说明时可加 `--task-type T2_protocol_semantic_explain`，阅读 `raw_llm_explanation`；自由文本不能解析成告警 JSON 时也会触发回退。
+
 ## Windows 拉取与现场推理
 
 ```powershell

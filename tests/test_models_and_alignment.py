@@ -250,6 +250,26 @@ def test_placeholder_scatter_positions_and_ablation(tokenizer):
         model.build_multimodal_inputs_embeds(batch["input_ids"], bridge.projected_tokens, ablate_can_tokens="unknown")
 
 
+def test_custom_question_with_real_generation(tokenizer, monkeypatch):
+    model = make_model(tokenizer)
+    question = "请分析周期与载荷变化，并说明证据不足之处。"
+    render = tokenizer.apply_chat_template
+    messages = []
+    def capture(conversation, **kwargs):
+        messages.extend(conversation)
+        return render(conversation, **kwargs)
+    monkeypatch.setattr(tokenizer, "apply_chat_template", capture)
+    result = model.predict_and_explain(window(5), user_prompt=question, force_explain=True, max_new_tokens=2)
+    assert result.used_llm and result.used_fallback
+    content = messages[1]["content"]
+    assert question in content and "Schema: alert" in content
+    assert content.count("<|can_cls|>") == 1
+    assert content.count("<|can_frame|>") == 64
+    for invalid in ("  ", "Explain <|can_frame|>"):
+        with pytest.raises(ValueError, match="user_prompt"):
+            model.predict_and_explain(window(5), user_prompt=invalid, force_explain=True)
+
+
 def test_fast_path_generation_left_padding_and_fallback(tokenizer, monkeypatch):
     model = make_model(tokenizer)
     items = samples(tokenizer)

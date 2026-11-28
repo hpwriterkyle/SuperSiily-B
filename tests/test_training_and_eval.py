@@ -1,5 +1,6 @@
 """WP4 offline integration tests; real compact Qwen, no downloaded weights."""
 import json
+import io
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -284,10 +285,49 @@ def test_infer_cli_calibrator_and_task_type(tmp_path, capsys, monkeypatch, sessi
     assert main(args) == 0
     received, kwargs = calls[0]
     assert received.mode == (cal.mode if saved_calibrator else OnlineVehicleCalibrator.uncalibrated().mode)
-    assert kwargs == dict(task_type=task, force_explain=True, max_new_tokens=640)
+    assert kwargs == dict(task_type=task, force_explain=True, max_new_tokens=640, user_prompt=None)
     assert json.loads(capsys.readouterr().out)["raw_llm_explanation"] == "Protocol explanation."
     defaults = cli._parser().parse_args(["infer", "--input", "recording.csv"])
     assert defaults.task_type == "T1_detect_localize_json" and defaults.calibrator is None
+
+
+@pytest.mark.parametrize("format, log", [
+    ("socketcan", "(0.000) can0 123#0102030405060708\n(0.010) can0 123#0102030405060709\n"),
+    ("csv", "timestamp,can_id,data\n0.000,123,0102030405060708\n0.010,123,0102030405060709\n"),
+    ("hcrl", "0.000,123,8,01,02,03,04,05,06,07,08,R\n0.010,123,8,01,02,03,04,05,06,07,09,R\n"),
+])
+def test_infer_stdin_and_question(format, log, capsys, monkeypatch):
+    import can_llm_ids.cli.main as cli
+    question = "请分析周期与载荷变化，并说明证据不足之处。"
+    def predict(window, cal, **kwargs):
+        assert len(window) == 2
+        assert list(window.arbitration_ids) == [0x123, 0x123]
+        assert window[1].data == bytes.fromhex("0102030405060709")
+        assert kwargs["user_prompt"] == question
+        return SimpleNamespace(alert=AlertOutput(alert=False, severity="none", attack_type="Normal",
+            confidence=1., anomalous_frame_indices=[], target_can_ids=[], forensic_summary="Normal."),
+            raw_text="Explanation.", used_llm=True, used_fallback=False)
+    monkeypatch.setattr(cli.sys, "stdin", io.StringIO(log))
+    monkeypatch.setattr(cli, "_model", lambda args: SimpleNamespace(predict_and_explain=predict))
+    assert main(["infer", "--input", "-", "--format", format, "--prompt", question]) == 0
+    assert json.loads(capsys.readouterr().out)["used_llm"] is True
+
+
+@pytest.mark.parametrize("log, prompt, message", [
+    ("", "Analyze", "at least one valid frame"),
+    ("(0.000) can0 123#01\n", "  ", "--prompt must not be empty"),
+    ("invalid record\n", "Analyze", "unsupported record"),
+])
+def test_infer_invalid_stdin_before_model_loading(log, prompt, message, monkeypatch, capsys):
+    import can_llm_ids.cli.main as cli
+    monkeypatch.setattr(cli.sys, "stdin", io.StringIO(log))
+    def unexpected_load(args):
+        pytest.fail("invalid input must fail before loading model weights")
+    monkeypatch.setattr(cli, "_model", unexpected_load)
+    with pytest.raises(SystemExit) as exc:
+        main(["infer", "--input", "-", "--format", "socketcan", "--prompt", prompt])
+    assert exc.value.code == 2
+    assert message in capsys.readouterr().err
 
 
 def test_cli_end_to_end(tmp_path, capsys):

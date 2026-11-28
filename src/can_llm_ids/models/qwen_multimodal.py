@@ -275,12 +275,17 @@ class CANQwenModel(nn.Module):
             return self.tokenizer.batch_decode(ids, skip_special_tokens=True)
 
     def predict_and_explain(self, window, calibrator=None, task_type="T1_detect_localize_json", language="zh",
-                            force_explain=False, max_new_tokens=640) -> DualPathPrediction:
+                            force_explain=False, max_new_tokens=640, user_prompt=None) -> DualPathPrediction:
         from ..explainer.task_factory import JSON_TASKS, TEMPLATES
         if task_type not in TEMPLATES or language not in ("zh", "en"):
             raise ValueError("unsupported task_type or language")
         if not len(window):
             raise ValueError("inference requires at least one valid frame")
+        if user_prompt is not None:
+            if not user_prompt.strip():
+                raise ValueError("user_prompt must not be empty")
+            if any(token in user_prompt for token in self.special_token_ids):
+                raise ValueError("user_prompt must not contain reserved CAN tokens")
         device = next(self.can_bridge.parameters()).device
         features = CANFrameTokenizer(calibrator, self.can_bridge.config.window_size).encode_window(window)
         batch = {k: torch.from_numpy(v).unsqueeze(0).to(device) for k, v in features.items()}
@@ -300,9 +305,11 @@ class CANQwenModel(nn.Module):
                               else "Auxiliary IDS decision; no verified language-model forensic explanation."))
         if not (triggered or force_explain):
             return DualPathPrediction(fallback, fast, False)
-        # Static instructions only: never render the teacher's labels or facts.
+        # Never render the teacher's labels or facts into the inference prompt.
         instruction = TEMPLATES[task_type][0 if language == "zh" else 6]
         instruction = instruction.format(frames=", ".join(f"#{i:02d}" for i in range(min(3, len(window)))))
+        if user_prompt is not None:
+            instruction += "\n" + user_prompt.strip()
         if task_type in JSON_TASKS:
             instruction += "\nSchema: alert, severity, attack_type, confidence, anomalous_frame_indices, target_can_ids, forensic_summary."
         if task_type == "T8_fast_soc_alert":

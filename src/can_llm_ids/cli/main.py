@@ -5,6 +5,7 @@ import argparse
 from dataclasses import asdict
 import json
 from pathlib import Path
+import sys
 
 import torch
 import yaml
@@ -35,7 +36,7 @@ def _read_frames(path, format, attack_type=None):
     parser = {"hcrl": parse_hcrl_csv, "csv": parse_generic_csv, "generic": parse_generic_csv,
               "asc": parse_asc, "socketcan": parse_socketcan}[format]
     options = {"attack_type": AttackType(attack_type) if attack_type else _infer_attack_type(path)} if format == "hcrl" else {}
-    return list(parser(path, **options))
+    return list(parser(sys.stdin if path == "-" else path, **options))
 
 
 def _recording_paths(source, vehicle_id, format):
@@ -339,7 +340,8 @@ def _parser():
             if name == "eval-lovo":
                 p.add_argument("--held-out-vehicle", default="all")
         elif name == "infer":
-            p.add_argument("--input")
+            p.add_argument("--input", help="CAN log path, or - to read from stdin")
+            p.add_argument("--prompt", help="additional natural-language question about the CAN window")
             p.add_argument("--format", choices=("hcrl", "csv", "generic", "asc", "socketcan"), default="csv")
             p.add_argument("--synthetic-demo", action="store_true")
             p.add_argument("--attack", choices=("A1", "A2", "A3", "A4", "A5"))
@@ -374,20 +376,26 @@ def main(argv=None) -> int:
                 loaded = load_git_portable_checkpoint(model, directory)
                 result = dict(verified=True, files=len(files), **loaded)
             elif args.command == "infer":
-                model = _model(args)
                 if args.synthetic_demo:
                     cal, traffic = split_normal_preamble(_synthetic("Sonata", seed=args.seed)["Sonata"])
                 elif args.input:
                     cal, traffic = OnlineVehicleCalibrator.uncalibrated(), _read_frames(args.input, args.format)
                 else:
                     raise ValueError("infer requires --input or --synthetic-demo")
+                if not traffic:
+                    raise ValueError("inference requires at least one valid frame")
+                if args.prompt is not None and not args.prompt.strip():
+                    raise ValueError("--prompt must not be empty")
+                if args.input and len(traffic) > 64:
+                    print("infer: only the first 64 frames are analyzed", file=sys.stderr)
                 if args.calibrator:
                     cal = OnlineVehicleCalibrator.from_json(args.calibrator)
                 window = next(extract_sliding_windows(traffic, include_partial=True))
                 if args.attack:
                     window = CounterfactualTwinEngine(seed=args.seed).generate(window, args.attack, calibrator=cal)
+                model = _model(args)
                 prediction = model.predict_and_explain(window, cal, task_type=args.task_type,
-                    force_explain=True, max_new_tokens=args.max_new_tokens)
+                    force_explain=True, max_new_tokens=args.max_new_tokens, user_prompt=args.prompt)
                 result = dict(alert=prediction.alert.model_dump(mode="json"), raw_llm_explanation=prediction.raw_text,
                               used_llm=prediction.used_llm, used_fallback=prediction.used_fallback)
             else:
